@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <meta
+        name="theme-color"
+        content="#172033"
+    >
+
+    <title>Controle de Compras</title>
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            background: #f1f4f8;
+            color: #1f2937;
+
+            min-height: 100vh;
+
+            padding: 0 0 30px;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+
+        /* =========================
+           CABEÇALHO
+        ========================= */
+
+        header {
+            background: #172033;
+            color: white;
+
+            padding: 22px 18px 20px;
+
+            text-align: center;
+
+            border-radius: 0 0 22px 22px;
+
+            box-shadow:
+                0 3px 12px rgba(0, 0, 0, 0.15);
+
+            margin-bottom: 14px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 800;
+
+            letter-spacing: 0.3px;
+
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 13px;
+            opacity: 0.78;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .card {
+            background: white;
+
+            margin: 0 12px 14px;
+
+            padding: 17px;
+
+            border-radius: 17px;
+
+            box-shadow:
+                0 2px 9px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           CAMPOS
+        ========================= */
+
+        label {
+            display: block;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            margin-bottom: 7px;
+
+            color: #374151;
+        }
+
+        input {
+            width: 100%;
+
+            height: 50px;
+
+            padding: 0 14px;
+
+            border: 1.5px solid #d5d9df;
+
+            border-radius: 11px;
+
+            background: #fff;
+
+            color: #111827;
+
+            font-size: 17px;
+
+            outline: none;
+
+            margin-bottom: 13px;
+
+            -webkit-appearance: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+
+        /* =========================
+           RESUMO
+        ========================= */
+
+        .resumo {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+        }
+
+        .resumo-box {
+            background: #f7f9fc;
+
+            border-radius: 14px;
+
+            padding: 16px 8px;
+
+            text-align: center;
+
+            border: 1px solid #edf0f4;
+        }
+
+        .resumo-box span {
+            display: block;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #6b7280;
+
+            margin-bottom: 7px;
+
+            letter-spacing: 0.2px;
+        }
+
+        .resumo-box strong {
+            display: block;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .total {
+            color: #2563eb;
+        }
+
+        .saldo {
+            color: #16a34a;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            padding: 14px 10px;
+
+            border-radius: 11px;
+
+            text-align: center;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            margin-top: 11px;
+
+            line-height: 1.3;
+        }
+
+        .status.verde {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.amarelo {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.vermelho {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+        /* =========================
+           BOTÕES
+        ========================= */
+
+        button {
+            border: none;
+
+            border-radius: 11px;
+
+            min-height: 48px;
+
+            padding: 12px 15px;
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            -webkit-tap-highlight-color: transparent;
+
+            touch-action: manipulation;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-adicionar {
+            width: 100%;
+
+            background: #2563eb;
+
+            color: white;
+
+            margin-top: 2px;
+
+            box-shadow:
+                0 3px 8px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn-adicionar:active {
+            background: #1d4ed8;
+        }
+
+        .btn-nova {
+            width: 100%;
+
+            background: #374151;
+
+            color: white;
+        }
+
+
+        /* =========================
+           CONTADOR DE ITENS
+        ========================= */
+
+        .titulo-lista {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+        .titulo-lista h2 {
+            margin: 0;
+        }
+
+        .contador {
+            background: #e8eefc;
+
+            color: #2563eb;
+
+            border-radius: 20px;
+
+            padding: 6px 10px;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================
+           LISTA DE ITENS - MOBILE
+        ========================= */
+
+        .lista-itens {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .item-card {
+            border: 1px solid #e5e7eb;
+
+            border-radius: 13px;
+
+            padding: 13px;
+
+            background: #fff;
+        }
+
+        .item-topo {
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin-bottom: 10px;
+        }
+
+        .item-nome {
+            font-size: 16px;
+
+            font-weight: 800;
+
+            color: #111827;
+
+            word-break: break-word;
+        }
+
+        .item-total {
+            font-size: 17px;
+
+            font-weight: 800;
+
+            color: #2563eb;
+
+            white-space: nowrap;
+        }
+
+        .item-info {
+            display: grid;
+
+            grid-template-columns:
+                1fr
+                1fr;
+
+            gap: 8px;
+
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+
+            border-radius: 9px;
+
+            padding: 8px 10px;
+        }
+
+        .info-box span {
+            display: block;
+
+            font-size: 10px;
+
+            color: #6b7280;
+
+            font-weight: 700;
+
+            margin-bottom: 2px;
+        }
+
+        .info-box strong {
+            font-size: 13px;
+
+            color: #374151;
+        }
+
+        .item-acoes {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 8px;
+        }
+
+        .btn-editar,
+        .btn-excluir {
+            width: 100%;
+
+            min-height: 42px;
+
+            margin: 0;
+
+            font-size: 13px;
+        }
+
+        .btn-editar {
+            background: #f59e0b;
+
+            color: white;
+        }
+
+        .btn-excluir {
+            background: #dc2626;
+
+            color: white;
+        }
+
+
+        /* =========================
+           VAZIO
+        ========================= */
+
+        .vazio {
+            text-align: center;
+
+            color: #9ca3af;
+
+            padding: 25px 10px 15px;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           RODAPÉ
+        ========================= */
+
+        .rodape {
+            text-align: center;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+
+            padding: 3px 15px 10px;
+
+            line-height: 1.4;
+        }
+
+
+        /* =========================
+           TELAS MAIORES
+        ========================= */
+
+        @media (min-width: 701px) {
+
+            body {
+                padding: 20px 0 40px;
+            }
+
+            header {
+                border-radius: 18px;
+
+                margin: 0 0 15px;
+            }
+
+            .card {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+        }
+
+
+        /* =========================
+           CELULAR PEQUENO
+        ========================= */
+
+        @media (max-width: 360px) {
+
+            header h1 {
+                font-size: 21px;
+            }
+
+            .card {
+                padding: 14px;
+                margin-left: 9px;
+                margin-right: 9px;
+            }
+
+            .resumo-box strong {
+                font-size: 18px;
+            }
+
+            .resumo-box span {
+                font-size: 10px;
+            }
+
+            .item-total {
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         CABEÇALHO
+    ========================== -->
+
+    <header>
+
+        <h1>🛒 CONTROLE DE COMPRAS</h1>
+
+        <p>
+            Acompanhe sua compra em tempo real
+        </p>
+
+    </header>
+
+
+    <!-- =========================
+         VALOR DISPONÍVEL
+    ========================== -->
+
+    <div class="card">
+
+        <h2>💰 Valor disponível</h2>
+
+        <label for="limite">
+            Quanto você pretende gastar?
+        </label>
+
+        <input
+            type="number"
+            id="limite"
+            inputmode="decimal"
+            placeholder="Ex.: 500,00"
+            step="0.01"
+            min="0"
+            oninput="alterarLimite()"
+        >
+
+    </div>
+
+
+    <!-- =========================
+         RESUMO
+    ========================== -->
+
+    <div class="card">
+
+        <div class="resumo">
+
+            <div class="resumo-box">
+
+                <span>
+                    TOTAL DA COMPRA
+                </span>
+
+                <strong
+                    class="total"
+                    id="totalCompra"
+                >
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <div class="resumo-box">
+
+                <span>
+                    SALDO DISPONÍVEL
+                </span>
+
+                <strong
+                    class="saldo"
+                    id="saldo"
+                >
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="status"
+            class="status verde"
+        >
+            🟢 DENTRO DO LIMITE
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         ADICIONAR ITEM
+    ========================== -->
+
+    <div class="card">
+
+        <h2>➕ Adicionar item</h2>
+
+
+        <label for="nomeItem">
+            Nome do item
+        </label>
+
+        <input
+            type="text"
+            id="nomeItem"
+            placeholder="Ex.: Arroz"
+            autocomplete="off"
+            enterkeyhint="next"
+        >
+
+
+        <label for="quantidade">
+            Quantidade
+        </label>
+
+        <input
+            type="number"
+            id="quantidade"
+            inputmode="decimal"
+            placeholder="Ex.: 2"
+            min="0.01"
+            step="0.01"
+            enterkeyhint="next"
+        >
+
+
+        <label for="preco">
+            Preço por unidade
+        </label>
+
+        <input
+            type="number"
+            id="preco"
+            inputmode="decimal"
+            placeholder="Ex.: 6,50"
+            min="0"
+            step="0.01"
+            enterkeyhint="done"
+        >
+
+
+        <button
+            class="btn-adicionar"
+            onclick="adicionarItem()"
+        >
+            ➕ ADICIONAR ITEM
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         LISTA
+    ========================== -->
+
+    <div class="card">
+
+        <div class="titulo-lista">
+
+            <h2>
+                🛍️ Itens da compra
+            </h2>
+
+            <span
+                class="contador"
+                id="contadorItens"
+            >
+                0 itens
+            </span>
+
+        </div>
+
+
+        <div
+            id="listaItens"
+            class="lista-itens"
+        ></div>
+
+
+        <div
+            id="mensagemVazia"
+            class="vazio"
+        >
+            Nenhum item adicionado ainda.
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         NOVA COMPRA
+    ========================== -->
+
+    <div class="card">
+
+        <button
+            class="btn-nova"
+            onclick="novaCompra()"
+        >
+            🆕 NOVA COMPRA
+        </button>
+
+    </div>
+
+
+    <div class="rodape">
+
+        Controle de Compras •
+        Dados salvos automaticamente neste dispositivo
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =========================
+       VARIÁVEIS
+    ========================= */
+
+    let itens = [];
+
+    let limite = 0;
+
+    let editando = null;
+
+
+    /* =========================
+       CARREGAR DADOS
+    ========================= */
+
+    function carregarDados() {
+
+        const dados =
+            localStorage.getItem(
+                "controleCompras"
+            );
+
+        if (!dados) {
+
+            atualizarTela();
+
+            return;
+        }
+
+        try {
+
+            const sistema =
+                JSON.parse(dados);
+
+            limite =
+                sistema.limite || 0;
+
+            itens =
+                sistema.itens || [];
+
+
+            document.getElementById(
+                "limite"
+            ).value =
+                limite > 0
+                    ? limite
+                    : "";
+
+
+            atualizarTela();
+
+        } catch (erro) {
+
+            console.error(
+                "Erro ao carregar dados:",
+                erro
+            );
+
+            atualizarTela();
+        }
+    }
+
+
+    /* =========================
+       SALVAR DADOS
+    ========================= */
+
+    function salvarDados() {
+
+        const dados = {
+
+            limite: limite,
+
+            itens: itens
+
+        };
+
+        localStorage.setItem(
+
+            "controleCompras",
+
+            JSON.stringify(dados)
+
+        );
+    }
+
+
+    /* =========================
+       ALTERAR LIMITE
+    ========================= */
+
+    function alterarLimite() {
+
+        const valor =
+            parseFloat(
+                document.getElementById(
+                    "limite"
+                ).value
+            );
+
+
+        limite =
+            isNaN(valor)
+                ? 0
+                : valor;
+
+
+        salvarDados();
+
+        atualizarTela();
+    }
+
+
+    /* =========================
+       ADICIONAR ITEM
+    ========================= */
+
+    function adicionarItem() {
+
+        const nome =
+            document
+                .getElementById("nomeItem")
+                .value
+                .trim();
+
+
+        const quantidade =
+            parseFloat(
+                document
+                    .getElementById(
+                        "quantidade"
+                    )
+                    .value
+            );
+
+
+        const preco =
+            parseFloat(
+                document
+                    .getElementById(
+                        "preco"
+                    )
+                    .value
+            );
+
+
+        if (!nome) {
+
+            alert(
+                "Digite o nome do item."
+            );
+
+            document
+                .getElementById(
+                    "nomeItem"
+                )
+                .focus();
+
+            return;
+        }
+
+
+        if (
+            isNaN(quantidade) ||
+            quantidade <= 0
+        ) {
+
+            alert(
+                "Digite uma quantidade válida."
+            );
+
+            document
+                .getElementById(
+                    "quantidade"
+                )
+                .focus();
+
+            return;
+        }
+
+
+        if (
+            isNaN(preco) ||
+            preco < 0
+        ) {
+
+            alert(
+                "Digite um preço válido."
+            );
+
+            document
+                .getElementById(
+                    "preco"
+                )
+                .focus();
+
+            return;
+        }
+
+
+        const item = {
+
+            nome: nome,
+
+            quantidade: quantidade,
+
+            preco: preco
+
+        };
+
+
+        if (editando !== null) {
+
+            itens[editando] = item;
+
+            editando = null;
+
+        } else {
+
+            itens.push(item);
+
+        }
+
+
+        limparCampos();
+
+        salvarDados();
+
+        atualizarTela();
+    }
+
+
+    /* =========================
+       LIMPAR CAMPOS
+    ========================= */
+
+    function limparCampos() {
+
+        document
+            .getElementById(
+                "nomeItem"
+            )
+            .value = "";
+
+
+        document
+            .getElementById(
+                "quantidade"
+            )
+            .value = "";
+
+
+        document
+            .getElementById(
+                "preco"
+            )
+            .value = "";
+
+
+        document
+            .getElementById(
+                "nomeItem"
+            )
+            .focus();
+    }
+
+
+    /* =========================
+       EDITAR ITEM
+    ========================= */
+
+    function editarItem(index) {
+
+        const item =
+            itens[index];
+
+
+        document
+            .getElementById(
+                "nomeItem"
+            )
+            .value =
+                item.nome;
+
+
+        document
+            .getElementById(
+                "quantidade"
+            )
+            .value =
+                item.quantidade;
+
+
+        document
+            .getElementById(
+                "preco"
+            )
+            .value =
+                item.preco;
+
+
+        editando = index;
+
+
+        document
+            .getElementById(
+                "nomeItem"
+            )
+            .scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "center"
+
+            });
+
+
+        setTimeout(() => {
+
+            document
+                .getElementById(
+                    "nomeItem"
+                )
+                .focus();
+
+        }, 400);
+    }
+
+
+    /* =========================
+       EXCLUIR ITEM
+    ========================= */
+
+    function excluirItem(index) {
+
+        const item =
+            itens[index];
+
+
+        const confirmar =
+            confirm(
+                `Deseja excluir "${item.nome}" da compra?`
+            );
+
+
+        if (!confirmar) {
+
+            return;
+        }
+
+
+        itens.splice(
+            index,
+            1
+        );
+
+
+        salvarDados();
+
+        atualizarTela();
+    }
+
+
+    /* =========================
+       CALCULAR TOTAL
+    ========================= */
+
+    function calcularTotal() {
+
+        let total = 0;
+
+
+        itens.forEach(
+            item => {
+
+                total +=
+                    item.quantidade *
+                    item.preco;
+
+            }
+        );
+
+
+        return total;
+    }
+
+
+    /* =========================
+       FORMATAÇÃO DE DINHEIRO
+    ========================= */
+
+    function dinheiro(valor) {
+
+        return valor.toLocaleString(
+            "pt-BR",
+            {
+                style: "currency",
+                currency: "BRL"
+            }
+        );
+    }
+
+
+    /* =========================
+       ATUALIZAR TELA
+    ========================= */
+
+    function atualizarTela() {
+
+        const total =
+            calcularTotal();
+
+
+        const saldo =
+            limite - total;
+
+
+        document
+            .getElementById(
+                "totalCompra"
+            )
+            .textContent =
+                dinheiro(total);
+
+
+        document
+            .getElementById(
+                "saldo"
+            )
+            .textContent =
+                dinheiro(saldo);
+
+
+        atualizarStatus(
+            total,
+            saldo
+        );
+
+
+        atualizarLista();
+
+    }
+
+
+    /* =========================
+       STATUS
+    ========================= */
+
+    function atualizarStatus(
+        total,
+        saldo
+    ) {
+
+        const status =
+            document.getElementById(
+                "status"
+            );
+
+
+        status.className =
+            "status";
+
+
+        if (limite <= 0) {
+
+            status.classList.add(
+                "verde"
+            );
+
+
+            status.textContent =
+                "ℹ️ INFORME O VALOR DISPONÍVEL";
+
+
+            return;
+        }
+
+
+        if (saldo < 0) {
+
+            status.classList.add(
+                "vermelho"
+            );
+
+
+            status.textContent =
+                "🔴 LIMITE ULTRAPASSADO EM " +
+                dinheiro(
+                    Math.abs(saldo)
+                );
+
+
+            return;
+        }
+
+
+        if (
+            saldo <=
+            limite * 0.10
+        ) {
+
+            status.classList.add(
+                "amarelo"
+            );
+
+
+            status.textContent =
+                "🟡 ATENÇÃO — RESTAM " +
+                dinheiro(saldo);
+
+
+            return;
+        }
+
+
+        status.classList.add(
+            "verde"
+        );
+
+
+        status.textContent =
+            "🟢 DENTRO DO LIMITE";
+    }
+
+
+    /* =========================
+       ATUALIZAR LISTA
+    ========================= */
+
+    function atualizarLista() {
+
+        const lista =
+            document.getElementById(
+                "listaItens"
+            );
+
+
+        const mensagem =
+            document.getElementById(
+                "mensagemVazia"
+            );
+
+
+        const contador =
+            document.getElementById(
+                "contadorItens"
+            );
+
+
+        lista.innerHTML = "";
+
+
+        /* CONTADOR */
+
+        if (itens.length === 1) {
+
+            contador.textContent =
+                "1 item";
+
+        } else {
+
+            contador.textContent =
+                itens.length +
+                " itens";
+
+        }
+
+
+        /* LISTA VAZIA */
+
+        if (
+            itens.length === 0
+        ) {
+
+            mensagem.style.display =
+                "block";
+
+            return;
+        }
+
+
+        mensagem.style.display =
+            "none";
+
+
+        /* CRIAR CARDS */
+
+        itens.forEach(
+            (item, index) => {
+
+                const totalItem =
+                    item.quantidade *
+                    item.preco;
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "item-card";
+
+
+                card.innerHTML = `
+
+                    <div class="item-topo">
+
+                        <div class="item-nome">
+                            ${escaparHTML(
+                                item.nome
+                            )}
+                        </div>
+
+                        <div class="item-total">
+                            ${dinheiro(
+                                totalItem
+                            )}
+                        </div>
+
+                    </div>
+
+
+                    <div class="item-info">
+
+                        <div class="info-box">
+
+                            <span>
+                                QUANTIDADE
+                            </span>
+
+                            <strong>
+                                ${item.quantidade}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <span>
+                                PREÇO UNITÁRIO
+                            </span>
+
+                            <strong>
+                                ${dinheiro(
+                                    item.preco
+                                )}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="item-acoes">
+
+                        <button
+                            class="btn-editar"
+                            onclick="editarItem(${index})"
+                        >
+                            ✏️ EDITAR
+                        </button>
+
+
+                        <button
+                            class="btn-excluir"
+                            onclick="excluirItem(${index})"
+                        >
+                            🗑️ EXCLUIR
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                lista.appendChild(
+                    card
+                );
+
+            }
+        );
+    }
+
+
+    /* =========================
+       PROTEÇÃO DO NOME
+    ========================= */
+
+    function escaparHTML(texto) {
+
+        const div =
+            document.createElement(
+                "div"
+            );
+
+
+        div.textContent =
+            texto;
+
+
+        return div.innerHTML;
+    }
+
+
+    /* =========================
+       NOVA COMPRA
+    ========================= */
+
+    function novaCompra() {
+
+        const confirmar =
+            confirm(
+                "Deseja realmente iniciar uma nova compra?\n\n" +
+                "Todos os itens e o valor disponível serão apagados."
+            );
+
+
+        if (!confirmar) {
+
+            return;
+        }
+
+
+        itens = [];
+
+        limite = 0;
+
+        editando = null;
+
+
+        localStorage.removeItem(
+            "controleCompras"
+        );
+
+
+        document
+            .getElementById(
+                "limite"
+            )
+            .value = "";
+
+
+        document
+            .getElementById(
+                "nomeItem"
+            )
+            .value = "";
+
+
+        document
+            .getElementById(
+                "quantidade"
+            )
+            .value = "";
+
+
+        document
+            .getElementById(
+                "preco"
+            )
+            .value = "";
+
+
+        atualizarTela();
+
+
+        document
+            .getElementById(
+                "limite"
+            )
+            .focus();
+    }
+
+
+    /* =========================
+       FLUXO PELO ENTER
+    ========================= */
+
+    document
+        .getElementById(
+            "nomeItem"
+        )
+        .addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    event.preventDefault();
+
+                    document
+                        .getElementById(
+                            "quantidade"
+                        )
+                        .focus();
+
+                }
+
+            }
+        );
+
+
+    document
+        .getElementById(
+            "quantidade"
+        )
+        .addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    event.preventDefault();
+
+                    document
+                        .getElementById(
+                            "preco"
+                        )
+                        .focus();
+
+                }
+
+            }
+        );
+
+
+    document
+        .getElementById(
+            "preco"
+        )
+        .addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    event.preventDefault();
+
+                    adicionarItem();
+
+                }
+
+            }
+        );
+
+
+    /* =========================
+       INICIAR
+    ========================= */
+
+    carregarDados();
+
+</script>
+
+</body>
+</html>
